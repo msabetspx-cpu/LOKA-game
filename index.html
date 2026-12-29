@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رصّة لوكا</title>
+<meta name="description" content="حمّل العربية بكراتين لوكا من إسكندرية لأسوان. تعرف ترص كام كرتونة؟">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="رصّة لوكا: تعرف ترص كام كرتونة؟">
+<meta property="og:description" content="لعبة خفيفة على الموبايل من غير تنزيل. وصّل كراتين لوكا من إسكندرية لأسوان.">
+<meta property="og:url" content="https://msabetspx-cpu.github.io/LOKA-game/">
+<meta property="og:image" content="https://msabetspx-cpu.github.io/LOKA-game/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#35b6e6">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:600;font-display:swap;src:url(fonts/cairo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:800;font-display:swap;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:800;font-display:swap;src:url(fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:#35b6e6;color:#17306b;font:600 17px/1.5 Cairo,Tahoma,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border-radius:14px;touch-action:manipulation}
+button:focus-visible{outline:4px solid #17306b;outline-offset:3px}
+h1,h2,.num,.go{font-family:Lalezar,Cairo,Tahoma,sans-serif;font-weight:400;line-height:1.05;margin:0}
+#stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;inset:14px 16px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.num{font-size:68px;color:#fff;text-shadow:0 4px 0 #17306b}
+.next{background:#fff;border-radius:12px;padding:5px 12px;font-size:15px}
+#mute{pointer-events:auto;background:#fff;padding:0 14px;font-size:15px}
+#say{position:fixed;inset:27% 0 auto;text-align:center;font:400 44px/1.1 Lalezar,Cairo,sans-serif;color:#fff;text-shadow:0 4px 0 #17306b;pointer-events:none;opacity:0}
+#say.on{animation:pop 1s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px)}}
+.panel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 22px 0;pointer-events:none}
+.panel>*{max-width:400px}
+.panel button{pointer-events:auto}
+[hidden]{display:none!important}
+h1{font-size:76px;color:#fff;text-shadow:0 5px 0 #17306b}
+.panel p{margin:12px 0 20px;font-size:19px;font-weight:800}
+.go{background:#ffd21f;box-shadow:0 6px 0 #d08a00;padding:9px 46px;font-size:32px}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #d08a00}
+.card{background:#fff;border-radius:22px;padding:22px 24px 26px;width:100%}
+.card .num{color:#e8264f;text-shadow:none;font-size:84px}
+.card h2{font-size:30px}
+.card p{margin:8px 0 18px;font-size:17px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sec{background:#d9f1fb;padding:0 20px}
+@media(max-height:560px){.panel{padding-top:3vh}h1{font-size:52px}.card{padding:12px 20px 18px}.card .num{font-size:54px}}
+@media(prefers-reduced-motion:reduce){#say.on{animation:fade 1s}@keyframes fade{0%,80%{opacity:1}100%{opacity:0}}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv" role="img" aria-label="عربية نقل عليها كراتين لوكا"></canvas></div>
+<div class="hud" id="hud" hidden>
+  <div><div class="num" id="score" aria-live="polite">0</div><div class="next" id="next"></div></div>
+  <button id="mute" aria-pressed="false">الصوت شغال</button>
+</div>
+<div id="say" aria-live="polite"></div>
+<section class="panel" id="start">
+  <h1>رصّة لوكا</h1>
+  <p>حمّل العربية من إسكندرية لأسوان.<br>دوس في الوقت الصح ونزّل الكرتونة مظبوطة.</p>
+  <button class="go" id="play">يلا نرص</button>
+</section>
+<section class="panel" id="over" hidden>
+  <div class="card">
+    <div class="num" id="final">0</div>
+    <h2 id="title"></h2>
+    <p id="line"></p>
+    <div class="row"><button class="go" id="again">رصّة كمان</button><button class="sec" id="copy">انسخ التحدي</button></div>
+    <div class="row" id="cta" style="margin-top:14px" hidden><a id="link" target="_blank" rel="noopener"></a></div>
+  </div>
+</section>
+<script>
+{
+// إعدادات البراند: حط لينك الصفحة أو واتساب هنا، ولينك اللعبة بعد نشرها
+const SET = { pageUrl: '', pageText: 'شوف منتجات لوكا', gameUrl: 'https://msabetspx-cpu.github.io/LOKA-game/' };
+
+const CITIES = ['إسكندرية','دمنهور','طنطا','بنها','القاهرة','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان'];
+const PER = 5, BOX = 11, START_W = 46, SWING = 36, GAP = 7;
+const COLORS = [['#e8264f','#ff6f8c','#a90f34'],['#ffb800','#ffd95c','#c98100'],['#12a67c','#4dd3ac','#08704f'],['#6a3fd1','#9b79ee','#442394'],['#ff6a1f','#ff9c66','#bd4300'],['#1668dc','#5b9bf6','#0c4396']];
+const SKIES = [['#35b6e6','#c9f0fb'],['#2aa3dc','#ffe9b0'],['#ff8f5a','#ffe08a'],['#b04a9c','#ffb37a'],['#27327f','#a45fae'],['#101a4d','#3b4fa5']];
+const $ = i => document.getElementById(i), cv = $('cv'), c = cv.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W, H, S, mode = 'idle', boxes, cur, bits, n, combo, cam, zoom, t, shake, best = 0, muted = false, ac, last = 0, overAt = 0;
+try { best = +localStorage.getItem('luka-best') || 0; } catch {}
+
+const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); S = Math.min(W, H * .62) / 100; };
+addEventListener('resize', size); size();
+
+const tone = (f, len = .12, type = 'triangle', v = .16, to) => {
+  if (muted || !ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f, a); if (to) o.frequency.exponentialRampToValueAtTime(to, a + len);
+  g.gain.setValueAtTime(v, a); g.gain.exponentialRampToValueAtTime(.001, a + len);
+  o.connect(g).connect(ac.destination); o.start(a); o.stop(a + len);
+};
+const say = s => { const e = $('say'); e.textContent = s; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
+const cartons = k => k === 0 ? 'ولا كرتونة' : k === 1 ? 'كرتونة واحدة' : k === 2 ? 'كرتونتين' : k <= 10 ? k + ' كراتين' : k + ' كرتونة';
+const cityAt = k => Math.min(Math.floor(k / PER), CITIES.length - 1);
+
+function hud() {
+  $('score').textContent = n;
+  const i = cityAt(n);
+  $('next').textContent = i === CITIES.length - 1 ? 'وصلت أسوان! كمّل' : `الجاية: ${CITIES[i + 1]}، فاضل ${PER - n % PER}`;
+}
+function spawn() {
+  const top = boxes.at(-1), w = top ? top.w : START_W;
+  t = n % 2 ? Math.PI / 2 : -Math.PI / 2;
+  cur = { x: SWING * Math.sin(t), y: boxes.length * BOX + GAP, w, k: boxes.length % COLORS.length, fall: false, v: 0 };
+}
+function reset(m) { boxes = []; bits = []; n = combo = cam = shake = 0; zoom = 1; mode = m; if (m === 'idle') { for (let i = 0; i < 3; i++) boxes.push({ x: [0, -1.5, 1][i], y: i * BOX, w: START_W, k: i }); cur = null; } else spawn(); hud(); }
+function begin() {
+  try { ac ??= new (window.AudioContext || webkitAudioContext)(); ac.resume(); } catch {}
+  $('start').hidden = $('over').hidden = true; $('hud').hidden = false; reset('play'); say(CITIES[0]);
+}
+function drop() { if (mode === 'play' && cur && !cur.fall) cur.fall = true; }
+
+function land() {
+  const p = boxes.at(-1) || { x: 0, w: START_W + 4 }, base = !boxes.length;
+  const l = Math.max(cur.x - cur.w / 2, p.x - p.w / 2), r = Math.min(cur.x + cur.w / 2, p.x + p.w / 2), w = r - l, off = cur.x - p.x;
+  const y = boxes.length * BOX;
+  if (w <= 1.2) { bits.push({ ...cur, y, vx: Math.sign(off) * 14, vy: 6, a: 0, va: Math.sign(off) * 2 }); return end(); }
+  let b = { x: (l + r) / 2, w, y, k: cur.k, squash: 1 };
+  if (Math.abs(off) < (base ? 2.5 : 1.7)) {
+    combo++; b.x = base ? cur.x : p.x; b.w = cur.w;
+    if (combo >= 3) b.w = Math.min(START_W, b.w + 3);
+    tone(520 * 2 ** (Math.min(combo, 9) / 12 * 2), .22); say(combo >= 3 ? `مظبوطة ×${combo}` : 'مظبوطة!');
+    if (!calm) for (let i = 0; i < 14; i++) bits.push({ dot: 1, x: b.x + (Math.random() - .5) * b.w, y: y + BOX, k: i % 6, vx: (Math.random() - .5) * 60, vy: 25 + Math.random() * 30 });
+  } else {
+    combo = 0; tone(170, .14, 'square', .09, 90); if (!calm) shake = 1;
+    const cw = cur.w - w;
+    if (cw > .3) { const right = cur.x + cur.w / 2 > r + .01; bits.push({ x: right ? r + cw / 2 : l - cw / 2, w: cw, y, k: cur.k, cut: 1, vx: right ? 16 : -16, vy: 4, a: 0, va: right ? 2.4 : -2.4 }); }
+  }
+  boxes.push(b); n++; hud();
+  if (n % PER === 0 && n / PER < CITIES.length) { say(`وصلنا ${CITIES[n / PER]}!`); [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .2), i * 90)); }
+  spawn();
+}
+function end() {
+  cur = null; mode = 'over'; overAt = performance.now(); tone(300, .6, 'sawtooth', .1, 60);
+  const rec = n > best; if (rec) { best = n; try { localStorage.setItem('luka-best', n); } catch {} }
+  const i = cityAt(n);
+  $('final').textContent = n;
+  $('title').textContent = i === 11 ? 'وصلت أسوان! أسطى كبير' : i >= 7 ? `معلّم! وصلت ${CITIES[i]}` : i ? `وصلت لحد ${CITIES[i]}` : 'لسه في إسكندرية';
+  $('line').textContent = rec && n ? 'ده أعلى رقم ليك لحد دلوقتي.' : `أعلى رقم ليك ${cartons(best)}.`;
+  $('copy').textContent = 'انسخ التحدي';
+  setTimeout(() => { if (mode === 'over') { $('over').hidden = false; $('hud').hidden = true; } }, 1300);
+}
+
+// ---- الرسم ----
+const mix = (a, b, f) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * f))})`; };
+const cx = () => W / 2, ground = () => H * .84;
+const X = x => cx() + x * S * zoom, Y = y => ground() - (12 + y - cam) * S * zoom;
+function box(x, y, w, k, sq = 0) {
+  const u = S * zoom, [f, top, side] = COLORS[k], hh = BOX * u * (1 - .12 * sq), ww = w * u * (1 + .05 * sq), L = X(x) - ww / 2, T = Y(y) - hh, d = 3.2 * u;
+  c.fillStyle = top; c.beginPath(); c.moveTo(L, T + .5); c.lineTo(L + d, T - d); c.lineTo(L + ww + d, T - d); c.lineTo(L + ww, T + .5); c.fill();
+  c.fillStyle = side; c.beginPath(); c.moveTo(L + ww - .5, T); c.lineTo(L + ww + d, T - d); c.lineTo(L + ww + d, T + hh - d); c.lineTo(L + ww - .5, T + hh); c.fill();
+  c.fillStyle = f; c.fillRect(L, T, ww, hh);
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(L, T + hh * .04, ww, hh * .07);
+  c.fillStyle = 'rgba(0,0,0,.13)'; c.fillRect(L, T + hh * .9, ww, hh * .1);
+  if (w > 15) {
+    const lw = 13 * u, lh = hh * .66, lx = X(x) - lw / 2, ly = T + hh * .19;
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(lx, ly, lw, lh, 1.6 * u); c.fill();
+    c.fillStyle = side; c.font = `${7 * u}px Lalezar,Cairo,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillText('لوكا', X(x), ly + lh * .54);
+  }
+  if (w > 32) { c.fillStyle = 'rgba(255,255,255,.85)'; for (const s of [-1, 1]) { const q = X(x) + s * (w / 2 - 5) * u, z = 1.5 * u, m = T + hh * .52; c.beginPath(); c.moveTo(q, m - 2.6 * u); c.lineTo(q + z * 1.3, m); c.lineTo(q + z * .5, m); c.lineTo(q + z * .5, m + 2.2 * u); c.lineTo(q - z * .5, m + 2.2 * u); c.lineTo(q - z * .5, m); c.lineTo(q - z * 1.3, m); c.fill(); } }
+}
+function sky(now) {
+  const f = Math.min(n / 10, SKIES.length - 1.001), i = Math.floor(f), g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, mix(SKIES[i][0], SKIES[i + 1][0], f - i)); g.addColorStop(1, mix(SKIES[i][1], SKIES[i + 1][1], f - i));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const night = Math.max(0, Math.min(1, (n - 32) / 12));
+  if (night) { c.fillStyle = `rgba(255,255,255,${night * .9})`; for (let j = 0; j < 46; j++) c.fillRect(Math.abs(Math.sin(j * 12.99) * 43758.5) % 1 * W, Math.abs(Math.sin(j * 78.2) * 24634.6) % 1 * H * .7, j % 5 ? 2 : 3, j % 5 ? 2 : 3); }
+  const sy = H * .2 + Math.min(n, 32) * H * .012; if (mode === 'idle') return; c.fillStyle = night > .4 ? '#fff6d6' : '#fff1a6'; c.beginPath(); c.arc(W * .8, night > .4 ? H * .2 : sy, 8 * S, 0, 7); c.fill();
+  c.fillStyle = `rgba(255,255,255,${.85 - night * .65})`;
+  for (let j = 0; j < 7; j++) { const w = (14 + j % 3 * 6) * S, x = ((j * 311 + (calm ? 0 : now * .008 * (1 + j % 2))) % (W + 2 * w)) - w, y = ((j * .19 * H * 1.7 + cam * S * .45) % (H * 1.3)) - H * .15; c.beginPath(); c.arc(x, y, w * .28, 0, 7); c.arc(x + w * .32, y - w * .13, w * .36, 0, 7); c.arc(x + w * .68, y, w * .26, 0, 7); c.rect(x, y, w * .68, w * .26); c.fill(); }
+}
+function street() {
+  const u = S * zoom, g0 = Y(-12);
+  if (g0 > H + 60 * u) return;
+  const span = Math.ceil(W / (15 * u)) + 2;
+  for (let j = -span; j < span; j++) {
+    const h = (22 + Math.abs(j * 37 % 5) * 7) * u, x = X(j * 15), w = 14.6 * u;
+    c.fillStyle = ['#f7c98b','#f2a7a0','#8fd3c9','#f9e0a6','#a9b8ee'][Math.abs(j * 7) % 5]; c.fillRect(x, g0 - h, w, h);
+    c.fillStyle = 'rgba(23,48,107,.32)'; for (let r = 3 * u; r < h - 5 * u; r += 7 * u) for (const q of [2.4, 8.6]) c.fillRect(x + q * u, g0 - h + r, 3.4 * u, 4 * u);
+  }
+  c.fillStyle = '#e9dcc3'; c.fillRect(0, g0 - 2 * u, W, 5 * u);
+  c.fillStyle = '#46506e'; c.fillRect(0, g0 + 2 * u, W, H);
+  c.fillStyle = '#fff'; for (let x = X(0) % (22 * u) - 22 * u; x < W; x += 22 * u) c.fillRect(x, g0 + 12 * u, 12 * u, 1.4 * u);
+  // العربية
+  c.fillStyle = '#17306b'; c.fillRect(X(-29), Y(0), 60 * u, 3.4 * u);
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(X(30), Y(-8)); c.lineTo(X(30), Y(14)); c.lineTo(X(40), Y(14)); c.lineTo(X(45), Y(5)); c.lineTo(X(49), Y(3)); c.lineTo(X(49), Y(-8)); c.fill();
+  c.fillStyle = '#e8264f'; c.fillRect(X(30), Y(1), 19 * u, 2.6 * u); c.fillRect(X(-29), Y(-3.4), 59 * u, 2.4 * u);
+  c.fillStyle = '#8bd3ee'; c.beginPath(); c.moveTo(X(33.5), Y(12)); c.lineTo(X(39), Y(12)); c.lineTo(X(42.6), Y(5)); c.lineTo(X(33.5), Y(5)); c.fill();
+  c.fillStyle = '#ffd21f'; c.fillRect(X(47), Y(-1.5), 2.4 * u, 2.6 * u);
+  for (const x of [-19, 39]) { c.fillStyle = '#1b2136'; c.beginPath(); c.arc(X(x), Y(-7), 5.6 * u, 0, 7); c.fill(); c.fillStyle = '#cfd6e6'; c.beginPath(); c.arc(X(x), Y(-7), 2.4 * u, 0, 7); c.fill(); }
+}
+function step(dt) {
+  if (mode === 'play' && cur) {
+    if (cur.fall) { cur.v += 620 * dt; cur.y -= cur.v * dt; if (cur.y <= boxes.length * BOX) land(); }
+    else { t += dt * (1.6 + Math.min(n * .035, 1.7)); cur.x = SWING * Math.sin(t); }
+  }
+  const all = boxes.length * BOX;
+  const zt = mode === 'over' ? Math.max(.16, Math.min(1, H * .3 / S / (all + 14))) : 1, ct = mode === 'over' ? 0 : Math.max(0, all - 30);
+  const e = 1 - Math.exp(-dt * (mode === 'over' ? 3 : 6)); cam += (ct - cam) * e; zoom += (zt - zoom) * e;
+  shake = Math.max(0, shake - dt * 6);
+  for (const b of boxes) if (b.squash) b.squash = Math.max(0, b.squash - dt * 6);
+  for (const b of bits) { b.vy -= 150 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += (b.va || 0) * dt; }
+  bits = bits.filter(b => b.y > cam - 80);
+}
+function draw(now) {
+  sky(now); c.save(); if (shake) c.translate(Math.sin(now * .09) * shake * 4, 0);
+  street();
+  for (const b of boxes) if (Y(b.y) > -BOX * S && Y(b.y) < H + 2 * BOX * S) box(b.x, b.y, b.w, b.k, b.squash);
+  if (cur) {
+    if (!cur.fall) { c.strokeStyle = '#17306b'; c.lineWidth = Math.max(2, .7 * S); c.beginPath(); c.moveTo(X(cur.x) + 1.6 * S, -5); c.lineTo(X(cur.x) + 1.6 * S, Y(cur.y + BOX + 7)); for (const s of [-1, 1]) { c.moveTo(X(cur.x) + 1.6 * S, Y(cur.y + BOX + 7)); c.lineTo(X(cur.x + s * cur.w * .4) + 1.6 * S, Y(cur.y + BOX + 1.6)); } c.stroke(); }
+    box(cur.x, cur.y, cur.w, cur.k);
+  }
+  for (const b of bits) {
+    if (b.dot) { c.fillStyle = COLORS[b.k][1]; c.fillRect(X(b.x), Y(b.y), 2 * S, 2 * S); continue; }
+    c.save(); const px = X(b.x), py = Y(b.y + BOX / 2); c.translate(px, py); c.rotate(b.a); c.translate(-px, -py); box(b.x, b.y, b.w, b.k); c.restore();
+  }
+  c.restore();
+}
+function frame(now) { const dt = Math.min(.034, (now - last) / 1000 || 0); last = now; step(dt); draw(now); requestAnimationFrame(frame); }
+
+$('stage').addEventListener('pointerdown', e => { e.preventDefault(); drop(); });
+addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat && !e.target.closest('button,a')) { e.preventDefault(); mode === 'play' ? drop() : mode === 'idle' ? begin() : $('over').hidden || begin(); } });
+$('play').onclick = $('again').onclick = e => { e.currentTarget.blur(); begin(); };
+$('mute').onclick = e => { muted = !muted; e.currentTarget.textContent = muted ? 'الصوت مقفول' : 'الصوت شغال'; e.currentTarget.setAttribute('aria-pressed', muted); e.currentTarget.blur(); };
+$('copy').onclick = async () => {
+  const s = `رصّيت ${cartons(n)} في لعبة رصّة لوكا ووصلت ${CITIES[cityAt(n)]}. تعرف تعدّيني؟${SET.gameUrl ? '\n' + SET.gameUrl : ''}`;
+  try { await navigator.clipboard.writeText(s); $('copy').textContent = 'اتنسخ، ابعته لأصحابك'; } catch { $('line').textContent = s; $('copy').textContent = 'انسخ الكلام اللي فوق'; }
+};
+if (SET.pageUrl) { $('link').href = SET.pageUrl; $('link').textContent = SET.pageText; $('cta').hidden = false; }
+window.lukaState = () => ({ mode, n, x: cur?.x, fall: cur?.fall, px: boxes.at(-1)?.x ?? 0, w: boxes.at(-1)?.w });
+reset('idle'); document.fonts?.load('20px Lalezar', 'لوكا'); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
